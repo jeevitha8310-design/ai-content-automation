@@ -1,4 +1,3 @@
-
 from datetime import date
 
 today = date.today()
@@ -26,22 +25,48 @@ content_ideas = {
 }
 
 plan = []
-plan.append(f"DAILY VIDEO PLAN - {today}")
-plan.append("=" * 40)
+scripts = []
 
 for channel, ideas in content_ideas.items():
     start = (day_number * 2) % len(ideas)
 
-    plan.append("")
-    plan.append(channel.upper())
-
     for i in range(2):
-        idea = ideas[(start + i) % len(ideas)]
-        plan.append(f"{i + 1}. {idea}")
+        topic = ideas[(start + i) % len(ideas)]
 
-with open("content_plan.txt", "w", encoding="utf-8") as file:
-    file.write("\n".join(plan))
+        plan.append(f"{channel}: {topic}")
 
-print("\n".join(plan))
-print("\nContent plan saved successfully!")
+        script = f"""
+CHANNEL: {channel}
+TOPIC: {topic}
+
+HOOK (0-3 seconds):
+"Want to discover something amazing? Watch this!"
+
+SCENE 1:
+Visual: Show {topic}.
+Voiceover: "Let's explore today's idea."
+
+SCENE 2:
+Visual: Show the main details of {topic}.
+Voiceover: "Pay attention to these details and follow each step."
+
+SCENE 3:
+Visual: Show the final result or complete outfit.
+Voiceover: "Here is the final result!"
+
+ENDING:
+"Follow for more ideas!"
+------------------------------
+"""
+        scripts.append(script)
+
+with open("content_plan.txt", "w", encoding="utf-8") as f:
+    f.write("\n".join(plan))
+
+with open("scripts.txt", "w", encoding="utf-8") as f:
+    f.write("\n".join(scripts))
+
+print("6 content ideas created.")
+print("6 script drafts created.")
+print("Files saved: content_plan.txt and scripts.txt")
 
