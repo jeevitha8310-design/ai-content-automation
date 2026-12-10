@@ -22,5 +22,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: daily-content-plan
-          path: content_plan.txt
+          path:  content_plan.txt  
+                    scripts.txt
           if-no-files-found: error
